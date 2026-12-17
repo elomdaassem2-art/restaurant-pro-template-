@@ -1,0 +1,294 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111111">
+<title>Restaurant Pro | مطعم الذوق</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+ --gold:#d9ad60;
+ --bg:#111111;
+ --card:#1c1c1c;
+ --white:#fff;
+ --muted:#aaa;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--white)}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer}
+.container{width:90%;max-width:1150px;margin:auto}
+header{position:sticky;top:0;z-index:20;background:#111e;border-bottom:1px solid #ffffff12;backdrop-filter:blur(12px)}
+nav{height:75px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:24px;font-weight:900;color:var(--gold)}
+.logo span{color:white}
+.navlinks{display:flex;gap:25px;font-size:14px}
+.navlinks a:hover{color:var(--gold)}
+.menu-btn{display:none;background:none;color:white;border:0;font-size:27px}
+.hero{min-height:590px;display:flex;align-items:center;background:linear-gradient(90deg,#1118,#111e),url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1500') center/cover}
+.hero-content{max-width:620px;padding:80px 0}
+.tag{color:var(--gold);letter-spacing:2px;font-weight:700}
+.hero h1{font-size:clamp(36px,6vw,65px);line-height:1.4;margin:15px 0}
+.hero h1 span{color:var(--gold)}
+.hero p{color:#ddd;line-height:2;font-size:17px}
+.btn{display:inline-block;background:var(--gold);color:#171717;padding:13px 28px;border:0;border-radius:7px;font-weight:800;margin-top:25px}
+.btn:hover{background:#f0ca80}
+section{padding:75px 0}
+.section-title{text-align:center;margin-bottom:38px}
+.section-title small{color:var(--gold);font-weight:800}
+.section-title h2{font-size:34px;margin:8px}
+.section-title p{color:var(--muted)}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feature{background:var(--card);padding:27px;border-radius:12px;text-align:center;border:1px solid #ffffff0c}
+.feature .emoji{font-size:35px}
+.feature h3{color:var(--gold);margin:12px}
+.feature p{color:var(--muted);font-size:14px}
+.menu-filters{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+.filter{padding:9px 20px;border:1px solid #444;background:none;color:white;border-radius:30px}
+.filter.active,.filter:hover{background:var(--gold);color:#111;border-color:var(--gold)}
+.food-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.food{background:var(--card);border-radius:13px;overflow:hidden;border:1px solid #ffffff0d;transition:.3s}
+.food:hover{transform:translateY(-5px)}
+.food img{width:100%;height:205px;object-fit:cover}
+.food-info{padding:18px}
+.food-info h3{font-size:18px}
+.food-info p{color:var(--muted);font-size:13px;margin:8px 0}
+.food-bottom{display:flex;align-items:center;justify-content:space-between}
+.price{color:var(--gold);font-weight:900;font-size:19px}
+.add{border:0;background:var(--gold);border-radius:6px;padding:8px 13px;font-weight:bold}
+.about{background:#191919}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.about img{width:100%;height:360px;object-fit:cover;border-radius:14px}
+.about h2{font-size:34px;margin:10px 0;color:var(--gold)}
+.about p{line-height:2;color:#bbb}
+.booking{background:linear-gradient(#111d,#111e),url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200') center/cover}
+.booking-box{max-width:650px;margin:auto;background:#191919f5;padding:30px;border-radius:15px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+input,select,textarea{width:100%;padding:13px;background:#252525;border:1px solid #444;border-radius:7px;color:white;font-family:inherit}
+textarea{grid-column:1/-1;resize:vertical}
+form button{grid-column:1/-1;margin-top:5px}
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;text-align:center}
+.contact-card{padding:25px;background:var(--card);border-radius:10px}
+.contact-card h3{color:var(--gold);margin-bottom:10px}
+.contact-card p{color:#bbb;font-size:14px}
+footer{background:#090909;text-align:center;padding:30px;color:#888}
+footer strong{color:var(--gold)}
+.cart-float{position:fixed;bottom:20px;left:20px;background:var(--gold);color:#111;border:0;border-radius:50px;padding:14px 20px;font-weight:900;z-index:30;box-shadow:0 4px 20px #0008}
+#cartCount{background:#111;color:white;padding:2px 7px;border-radius:50%}
+@media(max-width:700px){
+ .navlinks{display:none;position:absolute;top:75px;right:0;background:#191919;width:100%;padding:20px;flex-direction:column}
+ .navlinks.show{display:flex}
+ .menu-btn{display:block}
+ .features,.food-grid,.contact-grid{grid-template-columns:1fr}
+ .about-grid{grid-template-columns:1fr}
+ .hero{min-height:510px}
+ .hero-content{padding:65px 0}
+ form{grid-template-columns:1fr}
+ form>*{grid-column:1/-1}
+ .section-title h2{font-size:28px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="container">
+  <nav>
+   <a class="logo" href="#">مطعم <span>الذوق</span></a>
+   <button class="menu-btn" onclick="toggleMenu()">☰</button>
+   <div class="navlinks" id="navlinks">
+    <a href="#home" onclick="closeMenu()">الرئيسية</a>
+    <a href="#features" onclick="closeMenu()">مميزاتنا</a>
+    <a href="#menu" onclick="closeMenu()">المنيو</a>
+    <a href="#about" onclick="closeMenu()">عن المطعم</a>
+    <a href="#booking" onclick="closeMenu()">الحجز</a>
+    <a href="#contact" onclick="closeMenu()">تواصل معنا</a>
+   </div>
+  </nav>
+ </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <div class="container">
+  <div class="hero-content">
+   <div class="tag">مرحباً بك في عالم الطعم المميز</div>
+   <h1>الطعم الأصيل<br><span>له عنوان</span></h1>
+   <p>استمتع بأشهى الأطباق المحضرة بحب، ومكونات طازجة، وتجربة لا تُنسى في كل زيارة.</p>
+   <a href="#menu" class="btn">اكتشف المنيو ←</a>
+  </div>
+ </div>
+</section>
+
+<section id="features">
+ <div class="container">
+  <div class="section-title">
+   <small>لماذا تختارنا؟</small>
+   <h2>تجربة مختلفة تماماً</h2>
+   <p>نقدم لك الجودة والتميز في كل تفصيلة</p>
+  </div>
+  <div class="features">
+   <div class="feature"><div class="emoji">🍽️</div><h3>طعم استثنائي</h3><p>أطباق مميزة بمذاق رائع.</p></div>
+   <div class="feature"><div class="emoji">🥬</div><h3>مكونات طازجة</h3><p>نهتم بجودة كل مكون.</p></div>
+   <div class="feature"><div class="emoji">⭐</div><h3>خدمة مميزة</h3><p>راحتك وسعادتك أولويتنا.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="menu">
+ <div class="container">
+  <div class="section-title">
+   <small>قائمة الطعام</small>
+   <h2>اكتشف أشهى أطباقنا</h2>
+   <p>اختار وجبتك المفضلة</p>
+  </div>
+  <div class="menu-filters">
+   <button class="filter active" onclick="filterFood('all',this)">الكل</button>
+   <button class="filter" onclick="filterFood('main',this)">وجبات رئيسية</button>
+   <button class="filter" onclick="filterFood('pizza',this)">بيتزا</button>
+   <button class="filter" onclick="filterFood('dessert',this)">حلويات</button>
+  </div>
+  <div class="food-grid" id="foodGrid">
+   <article class="food" data-category="main">
+    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600" alt="برجر">
+    <div class="food-info"><h3>برجر كلاسيك</h3><p>برجر لحم مع الجبن والخضروات.</p><div class="food-bottom"><span class="price">150 ج.م</span><button class="add" onclick="addCart('برجر كلاسيك',150)">+ أضف</button></div></div>
+   </article>
+   <article class="food" data-category="pizza">
+    <img src="https://images.unsplash.com/photo-1579751626657-72bc17010498?w=600" alt="بيتزا">
+    <div class="food-info"><h3>بيتزا مارجريتا</h3><p>جبنة موتزاريلا وصلصة طماطم.</p><div class="food-bottom"><span class="price">180 ج.م</span><button class="add" onclick="addCart('بيتزا مارجريتا',180)">+ أضف</button></div></div>
+   </article>
+   <article class="food" data-category="main">
+    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600" alt="سلطة">
+    <div class="food-info"><h3>سلطة طازجة</h3><p>خضروات طازجة وتتبيلة مميزة.</p><div class="food-bottom"><span class="price">85 ج.م</span><button class="add" onclick="addCart('سلطة طازجة',85)">+ أضف</button></div></div>
+   </article>
+   <article class="food" data-category="main">
+    <img src="https://images.unsplash.com/photo-1532550907401-a500c9a57435?w=600" alt="دجاج">
+    <div class="food-info"><h3>دجاج مشوي</h3><p>دجاج متبل ومشوي بطريقة خاصة.</p><div class="food-bottom"><span class="price">220 ج.م</span><button class="add" onclick="addCart('دجاج مشوي',220)">+ أضف</button></div></div>
+   </article>
+   <article class="food" data-category="pizza">
+    <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600" alt="بيتزا خضار">
+    <div class="food-info"><h3>بيتزا الخضروات</h3><p>خضروات طازجة وجبنة لذيذة.</p><div class="food-bottom"><span class="price">170 ج.م</span><button class="add" onclick="addCart('بيتزا الخضروات',170)">+ أضف</button></div></div>
+   </article>
+   <article class="food" data-category="dessert">
+    <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600" alt="آيس كريم">
+    <div class="food-info"><h3>آيس كريم</h3><p>حلوى باردة بمذاق رائع.</p><div class="food-bottom"><span class="price">65 ج.م</span><button class="add" onclick="addCart('آيس كريم',65)">+ أضف</button></div></div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="about" id="about">
+ <div class="container about-grid">
+  <div>
+   <small class="tag">قصتنا</small>
+   <h2>نصنع لحظات لا تُنسى</h2>
+   <p>في مطعم الذوق، نؤمن أن الطعام ليس مجرد وجبة، بل تجربة تجمع الأحباب وتصنع الذكريات. نهتم بأدق التفاصيل لنقدم لك مذاقاً يستحق العودة إليه.</p>
+   <a href="#booking" class="btn">احجز طاولتك</a>
+  </div>
+  <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=900" alt="أجواء المطعم">
+ </div>
+</section>
+
+<section class="booking" id="booking">
+ <div class="container">
+  <div class="section-title">
+   <small>احجز الآن</small>
+   <h2>احجز طاولتك بسهولة</h2>
+   <p>املأ بياناتك وسنتواصل معك لتأكيد الحجز</p>
+  </div>
+  <div class="booking-box">
+   <form id="bookingForm">
+    <input id="customerName" placeholder="الاسم بالكامل" required>
+    <input id="customerPhone" type="tel" placeholder="رقم الهاتف" required>
+    <input id="bookingDate" type="date" required>
+    <select id="people"><option value="1">شخص واحد</option><option value="2">شخصان</option><option value="3">3 أشخاص</option><option value="4">4 أشخاص</option><option value="5">5 أشخاص</option><option value="6">6 أشخاص</option></select>
+    <textarea id="bookingNotes" placeholder="ملاحظات إضافية (اختياري)" rows="3"></textarea>
+    <button class="btn" type="submit">إرسال طلب الحجز</button>
+   </form>
+  </div>
+ </div>
+</section>
+
+<section id="contact">
+ <div class="container">
+  <div class="section-title">
+   <small>نحن هنا لخدمتك</small>
+   <h2>تواصل معنا</h2>
+  </div>
+  <div class="contact-grid">
+   <div class="contact-card"><h3>📍 العنوان</h3><p>اكتب عنوان المطعم هنا</p></div>
+   <div class="contact-card"><h3>📞 الهاتف</h3><p>اكتب رقم الهاتف هنا</p></div>
+   <div class="contact-card"><h3>🕒 مواعيد العمل</h3><p>يومياً من 12 ظهراً إلى 12 مساءً</p></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<button class="cart-float" onclick="sendCart()">🛒 السلة <span id="cartCount">0</span></button>
+
+<footer>
+ <p>جميع الحقوق محفوظة © 2026 <strong>مطعم الذوق</strong></p>
+ <p style="margin-top:8px">تم التصميم بواسطة Restaurant Pro</p>
+</footer>
+
+<script>
+// غيّر الرقم إلى رقم واتساب المطعم بكود الدولة
+// مثال مصر: 201001234567
+const WHATSAPP_NUMBER = "201000000000";
+
+let cart=[];
+function toggleMenu(){document.getElementById('navlinks').classList.toggle('show')}
+function closeMenu(){document.getElementById('navlinks').classList.remove('show')}
+
+function filterFood(category,button){
+ document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
+ document.querySelectorAll('.food').forEach(food=>{
+  food.style.display=category==='all'||food.dataset.category===category?'block':'none';
+ });
+}
+
+function addCart(name,price){
+ cart.push({name,price});
+ document.getElementById('cartCount').textContent=cart.length;
+ alert('تمت إضافة '+name+' إلى السلة');
+}
+
+function sendWhatsApp(message){
+ if(WHATSAPP_NUMBER==="201000000000"){
+  alert('يرجى ضبط رقم واتساب المطعم أولاً داخل الكود.');
+  return;
+ }
+ window.open('https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(message),'_blank');
+}
+
+function sendCart(){
+ if(cart.length===0){alert('السلة فارغة! أضف وجبة أولاً.');return;}
+ let total=cart.reduce((sum,item)=>sum+item.price,0);
+ let message='مرحباً، أريد طلب:\n'+
+ cart.map((item,i)=>(i+1)+'- '+item.name+' : '+item.price+' ج.م').join('\n')+
+ '\nالإجمالي: '+total+' ج.م';
+ sendWhatsApp(message);
+}
+
+document.getElementById('bookingDate').min=new Date().toISOString().split('T')[0];
+
+document.getElementById('bookingForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ let name=document.getElementById('customerName').value.trim();
+ let phone=document.getElementById('customerPhone').value.trim();
+ let date=document.getElementById('bookingDate').value;
+ let people=document.getElementById('people').value;
+ let notes=document.getElementById('bookingNotes').value;
+ let message='طلب حجز جديد\nالاسم: '+name+
+ '\nالهاتف: '+phone+'\nالتاريخ: '+date+
+ '\nعدد الأشخاص: '+people+'\nملاحظات: '+notes;
+ sendWhatsApp(message);
+});
+</script>
+</body>
+</html>
